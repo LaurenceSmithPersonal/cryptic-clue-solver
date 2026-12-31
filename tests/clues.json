@@ -1,0 +1,113 @@
+{
+  "description": "Cryptic clues with known solutions, written for this project, for testing solvers and hints. 'clue' excludes the letter count, which is in 'enumeration'. 'definition' and 'indicators' are exact text from the clue. 'indicators' is empty when the clue has none.",
+  "clues": [
+    {
+      "clue": "Broken heart on our planet",
+      "enumeration": "5",
+      "answer": "EARTH",
+      "type": "anagram",
+      "definition": "our planet",
+      "indicators": ["Broken"],
+      "wordplay": "Anagram ('broken') of HEART; 'on' links the wordplay to the definition."
+    },
+    {
+      "clue": "Pain felt by some teachers",
+      "enumeration": "4",
+      "answer": "ACHE",
+      "type": "hidden",
+      "definition": "Pain",
+      "indicators": ["some"],
+      "wordplay": "Hidden in ('some') teACHErs; 'felt by' links the definition to the wordplay."
+    },
+    {
+      "clue": "Fit for a king, beer knocked back",
+      "enumeration": "5",
+      "answer": "REGAL",
+      "type": "reversal",
+      "definition": "Fit for a king",
+      "indicators": ["knocked back"],
+      "wordplay": "LAGER ('beer') reversed ('knocked back')."
+    },
+    {
+      "clue": "Angry about one servant",
+      "enumeration": "4",
+      "answer": "MAID",
+      "type": "container",
+      "definition": "servant",
+      "indicators": ["about"],
+      "wordplay": "MAD ('angry') around ('about') I ('one')."
+    },
+    {
+      "clue": "Vehicle with favourite floor covering",
+      "enumeration": "6",
+      "answer": "CARPET",
+      "type": "charade",
+      "definition": "floor covering",
+      "indicators": ["with"],
+      "wordplay": "CAR ('vehicle') + PET ('favourite')."
+    },
+    {
+      "clue": "Season to jump",
+      "enumeration": "6",
+      "answer": "SPRING",
+      "type": "double definition",
+      "definition": "Season",
+      "indicators": [],
+      "wordplay": "Two definitions: 'season' and 'to jump'."
+    },
+    {
+      "clue": "Purchase announced: so long!",
+      "enumeration": "3",
+      "answer": "BYE",
+      "type": "homophone",
+      "definition": "so long!",
+      "indicators": ["announced"],
+      "wordplay": "Sounds like ('announced') BUY ('purchase')."
+    },
+    {
+      "clue": "Plate without front is overdue",
+      "enumeration": "4",
+      "answer": "LATE",
+      "type": "deletion",
+      "definition": "overdue",
+      "indicators": ["without front"],
+      "wordplay": "PLATE without its first letter ('without front')."
+    },
+    {
+      "clue": "Sailor to obtain goal",
+      "enumeration": "6",
+      "answer": "TARGET",
+      "type": "charade",
+      "definition": "goal",
+      "indicators": [],
+      "wordplay": "TAR ('sailor') + GET ('obtain')."
+    },
+    {
+      "clue": "Dirty room redecorated as sleeping quarters",
+      "enumeration": "9",
+      "answer": "DORMITORY",
+      "type": "anagram",
+      "definition": "sleeping quarters",
+      "indicators": ["redecorated"],
+      "wordplay": "Anagram ('redecorated') of DIRTY ROOM."
+    },
+    {
+      "clue": "Celestial body, as leaders of some tribes always reckon",
+      "enumeration": "4",
+      "answer": "STAR",
+      "type": "acrostic",
+      "definition": "Celestial body",
+      "indicators": ["leaders of"],
+      "wordplay": "First letters ('leaders') of Some Tribes Always Reckon."
+    },
+    {
+      "clue": "Moment at home with saint and worker",
+      "enumeration": "7",
+      "answer": "INSTANT",
+      "type": "charade",
+      "definition": "Moment",
+      "indicators": ["with", "and"],
+      "wordplay": "IN ('at home') + ST ('saint') + ANT ('worker')."
+    }
+  ]
+}
