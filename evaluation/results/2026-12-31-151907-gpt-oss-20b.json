@@ -1,0 +1,242 @@
+{
+  "model": {
+    "id": "gpt-oss-20b",
+    "label": "GPT-OSS 20B (local)",
+    "provider": "ollama",
+    "name": "gpt-oss:20b",
+    "options": {
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 3000,
+      "temperature": 0,
+      "reasoning": "medium"
+    }
+  },
+  "scores": [
+    {
+      "clue": "Some stop hating formal headgear (3,3)",
+      "expected": "TOP HAT",
+      "expected_type": "hidden",
+      "seconds": 179.95048809299988,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "TOP HAT",
+          "clue_type": "hidden",
+          "definition": "formal headgear",
+          "indicators": [],
+          "parts": [
+            "STOP HATING"
+          ],
+          "wordplay": "The answer TOPHAT is hidden in the consecutive letters of STOP HATING.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 3,
+        "model_calls": 4
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Prize turned up in part of desk (6)",
+      "expected": "DRAWER",
+      "expected_type": "reversal",
+      "seconds": 147.91233253500104,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DRAWER",
+          "clue_type": "reversal",
+          "definition": "part of desk",
+          "indicators": [],
+          "parts": [
+            "REWARD"
+          ],
+          "wordplay": "\"Prize turned up\" signals a reversal of the word REWARD (a synonym for prize). Reversing REWARD gives DRAWER, which is a part of a desk.",
+          "certainty": "high"
+        },
+        "confidence": "low",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Story has student in pan (4)",
+      "expected": "PLOT",
+      "expected_type": "container",
+      "seconds": 168.81982044699907,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "PLOT",
+          "clue_type": "container",
+          "definition": "Story",
+          "indicators": [],
+          "parts": [
+            "POT",
+            "L"
+          ],
+          "wordplay": "Student (abbrev. L for learner) inserted into pan (POT) gives P(L)OT = PLOT.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 3,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Taxi collecting king for seafood (4)",
+      "expected": "CRAB",
+      "expected_type": "container",
+      "seconds": 122.5909857759998,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CRAB",
+          "clue_type": "container",
+          "definition": "seafood",
+          "indicators": [],
+          "parts": [
+            "CAB",
+            "R"
+          ],
+          "wordplay": "Taxi = CAB, collecting king (R) gives CRAB.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Doctor in the past with new mythical beast (6)",
+      "expected": "DRAGON",
+      "expected_type": "charade",
+      "seconds": 124.1766585660007,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DRAGON",
+          "clue_type": "charade",
+          "definition": "mythical beast",
+          "indicators": [],
+          "parts": [
+            "DR",
+            "AGO",
+            "N"
+          ],
+          "wordplay": "Doctor = DR, in the past = AGO, with new = add N. Concatenate to form DRAGON.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Motor with recreation ground where drivers stop (3,4)",
+      "expected": "CAR PARK",
+      "expected_type": "charade",
+      "seconds": 104.5337745529996,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CAR PARK",
+          "clue_type": "charade",
+          "definition": "where drivers stop",
+          "indicators": [
+            {
+              "text": "with",
+              "meaning": "charade"
+            }
+          ],
+          "parts": [
+            "CAR",
+            "PARK"
+          ],
+          "wordplay": "Motor = CAR; recreation ground = PARK; with indicates a charade, giving CAR\u202f+\u202fPARK \u2192 CAR\u00a0PARK.",
+          "certainty": "high"
+        },
+        "confidence": "low",
+        "problems": [],
+        "attempts": 3,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Small piece of furniture for horses' home (6)",
+      "expected": "STABLE",
+      "expected_type": "charade",
+      "seconds": 182.80286972199974,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "STABLE",
+          "clue_type": "charade",
+          "definition": "horses' home",
+          "indicators": [],
+          "parts": [
+            "S",
+            "TABLE"
+          ],
+          "wordplay": "S (abbrev. for small) + TABLE (piece of furniture) = STABLE",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 3,
+        "model_calls": 4
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Broken team with son finds friends (5)",
+      "expected": "MATES",
+      "expected_type": "charade",
+      "seconds": 163.8013028589994,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "MATES",
+          "clue_type": "anagram",
+          "definition": "friends",
+          "indicators": [
+            {
+              "text": "broken",
+              "meaning": "anagram"
+            }
+          ],
+          "parts": [
+            "TEAM",
+            "S"
+          ],
+          "wordplay": "Anagram (\"broken\") of TEAM + S gives MATES.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 3,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    }
+  ]
+}

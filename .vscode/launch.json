@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Solve a clue",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "cryptic_clue_solver.cli",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "${input:clue}",
+                "--model",
+                "${input:model}",
+                "--letters",
+                "${input:letters}"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "clue",
+            "type": "promptString",
+            "description": "Clue, with its letter count in brackets",
+            "default": "Pain felt by some teachers (4)"
+        },
+        {
+            "id": "model",
+            "type": "pickString",
+            "description": "Model",
+            "options": [
+                "gpt-oss-20b",
+                "gemma4-26b",
+                "hf-economy",
+                "hf-balanced",
+                "hf-premium"
+            ],
+            "default": "gpt-oss-20b"
+        },
+        {
+            "id": "letters",
+            "type": "promptString",
+            "description": "Known letters, such as A__E (leave blank if none)",
+            "default": ""
+        }
+    ]
+}

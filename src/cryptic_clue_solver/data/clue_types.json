@@ -1,0 +1,20 @@
+[
+  {"type": "anagram", "name": "Anagram", "description": "Letters in the clue are rearranged to make the answer.", "how_to_spot": "Look for a word suggesting change or disorder next to words with the right number of letters.",
+   "example": {"clue": "Listen nervously, saying nothing", "enumeration": "6", "answer": "SILENT", "definition": "saying nothing", "indicators": ["nervously"], "parts": ["Listen"], "wordplay": "Anagram ('nervously') of LISTEN."}},
+  {"type": "hidden", "name": "Hidden word", "description": "The answer is written in order inside the clue, sometimes across several words.", "how_to_spot": "Look for words such as 'some', 'in' or 'part of', then read through the letters.",
+   "example": {"clue": "Metal found in Latin", "enumeration": "3", "answer": "TIN", "definition": "Metal", "indicators": ["found in"], "parts": ["Latin"], "wordplay": "Hidden in ('found in') laTIN."}},
+  {"type": "reversal", "name": "Reversal", "description": "A word is written backwards to make the answer.", "how_to_spot": "Look for words suggesting backward movement or, in down clues, upward movement.",
+   "example": {"clue": "Stop returning kitchen items", "enumeration": "4", "answer": "POTS", "definition": "kitchen items", "indicators": ["returning"], "parts": ["STOP"], "wordplay": "STOP reversed ('returning')."}},
+  {"type": "container", "name": "Container", "description": "One part of the answer goes inside another.", "how_to_spot": "Look for words suggesting holding, eating or surrounding, or being inside.",
+   "example": {"clue": "Animal swallowing nothing gets garment", "enumeration": "4", "answer": "COAT", "definition": "garment", "indicators": ["swallowing"], "parts": ["CAT", "O"], "wordplay": "CAT ('animal') around ('swallowing') O ('nothing')."}},
+  {"type": "charade", "name": "Charade", "description": "The answer is built from shorter parts placed one after another.", "how_to_spot": "Split the clue into pieces and look for a short synonym or abbreviation for each one.",
+   "example": {"clue": "Vehicle to leave with freight", "enumeration": "5", "answer": "CARGO", "definition": "freight", "indicators": [], "parts": ["CAR", "GO"], "wordplay": "CAR ('vehicle') + GO ('to leave')."}},
+  {"type": "double definition", "name": "Double definition", "description": "The clue is two different definitions of the same answer.", "how_to_spot": "Often very short, with no obvious indicator.",
+   "example": {"clue": "Not heavy lamp", "enumeration": "5", "answer": "LIGHT", "definition": "Not heavy", "indicators": [], "parts": ["lamp"], "wordplay": "Two definitions: 'not heavy' and 'lamp'."}},
+  {"type": "homophone", "name": "Homophone", "description": "The answer sounds like another word suggested by the clue.", "how_to_spot": "Look for words about speaking or hearing.",
+   "example": {"clue": "Fruit for couple, we hear", "enumeration": "4", "answer": "PEAR", "definition": "Fruit", "indicators": ["we hear"], "parts": ["PAIR"], "wordplay": "Sounds like ('we hear') PAIR ('couple')."}},
+  {"type": "deletion", "name": "Deletion", "description": "Letters are removed from a word to leave the answer.", "how_to_spot": "Look for words suggesting something is missing, such as 'endless' or 'headless'.",
+   "example": {"clue": "Endless planet for flying machine", "enumeration": "5", "answer": "PLANE", "definition": "flying machine", "indicators": ["Endless"], "parts": ["PLANET"], "wordplay": "PLANET without its last letter ('endless')."}},
+  {"type": "acrostic", "name": "Acrostic", "description": "The first letters of several words spell the answer.", "how_to_spot": "Look for words such as 'initially', 'leaders of' or 'at first'.",
+   "example": {"clue": "Leaders of these old parties are the best", "enumeration": "3", "answer": "TOP", "definition": "the best", "indicators": ["Leaders of"], "parts": ["these", "old", "parties"], "wordplay": "First letters ('leaders') of These Old Parties."}}
+]

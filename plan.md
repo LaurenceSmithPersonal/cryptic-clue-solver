@@ -2,7 +2,7 @@
 
 How to build what is described in [scope.md](scope.md).
 
-**Status:** awaiting approval. No application code until this is approved.
+**Status:** approved. Phases 1 and 2 (steps 1 to 6a) are complete.
 
 ## How to use this plan
 
@@ -80,6 +80,7 @@ src/cryptic_clue_solver/
     tools/           letters, word list, thesaurus, reference lists
     data/            word list, indicators, abbreviations, clue types
     llm.py           creates the chosen model
+    cli.py           solves one clue from the command line
     solver/          solver graph, prompts, verification, specialists
     tutor/           chat graph and prompts
     hints.py         builds each hint from a solution
@@ -94,37 +95,46 @@ tests/               tests and clues.json
 
 ### Phase 1: Foundations
 
-- [ ] **1. Project setup.** Add dependencies, pytest configuration, the `live`
+- [x] **1. Project setup.** Add dependencies, pytest configuration, the `live`
   marker, settings and `.env.example`. Make sure `.env` is ignored by git. .env is stored in ~/.config/cryptic-clue-solver. Refer to it here - don't copy it into the project
   - Done when: `uv run pytest` passes and settings load from the environment.
-- [ ] **2. Data types and letter checkers.** Clue parsing, including `(3,5)`
+- [x] **2. Data types and letter checkers.** Clue parsing, including `(3,5)`
   and known letters such as `A__L_`. Checkers for anagram, hidden word,
   reversal, container, charade, deletion, acrostic, length and pattern.
   - Done when: the checkers confirm every suitable clue in
     [tests/clues.json](tests/clues.json) and reject wrong answers.
-- [ ] **3. Reference data.** Choose sources and record their licences in the
+- [x] **3. Reference data.** Choose sources and record their licences in the
   repository. Add the word list, thesaurus, indicators, abbreviations and
   clue type descriptions.
   - Done when: each lookup is tested, for example "sailor" gives AB and TAR.
 
 ### Phase 2: Solving
 
-- [ ] **4. Models.** Create an Ollama or Hugging Face model from the
+- [x] **4. Models.** Create an Ollama or Hugging Face model from the
   configured list, with clear errors for a missing key, a model that is not
   downloaded or a service that is not running.
   - Done when: a `live` test gets a reply and a tool call from one model of
     each kind.
-- [ ] **5. Single-agent solver.** *Learning: tool-calling agents, graph
+- [x] **5. Single-agent solver.** *Learning: tool-calling agents, graph
   workflows.* One agent proposes a solution using the tools. Python verifies
   it, and failures go back to the agent with the reason. Limit attempts and
   model calls.
   - Done when: tests with a fake model cover success, retry and giving up,
     and a `live` run solves a clue.
-- [ ] **6. Baseline evaluation.** *Learning: evaluation.* A script that scores
+- [x] **6. Baseline evaluation.** *Learning: evaluation.* A script that scores
   accuracy, clue type, confidence and time for each model. Extend the clue set
   with harder clues, multi-word answers and known letters.
   - Done when: baseline results are recorded, the default local model is
     chosen and an accuracy target is agreed.
+  - Agreed: the default local model is `gpt-oss-20b`. The target is at least
+    90% of answers correct on the full clue set, and at least 95% of
+    high-confidence answers correct. Results are in
+    [evaluation/README.md](evaluation/README.md).
+- [x] **6a. Command line and debugging.** A command that solves one clue and
+  prints the full result, and a VS Code configuration to step through it.
+  - Done when: the command solves a clue, the debugger pauses at breakpoints
+    in the solver, and tests cover valid input, invalid input and an
+    unavailable model.
 
 ### Phase 3: A usable app
 
@@ -176,6 +186,4 @@ tests/               tests and clues.json
 
 ## Decisions needed
 
-- **Step 3:** data sources, once licences are checked.
-- **Step 6:** default local model and accuracy target.
 - **Step 9:** hosted or local tracing.

@@ -1,0 +1,181 @@
+{
+  "model": {
+    "id": "gemma4-26b",
+    "label": "Gemma 4 26B (local)",
+    "provider": "ollama",
+    "name": "gemma4:26b",
+    "options": {
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 3000,
+      "temperature": 0,
+      "reasoning": true
+    }
+  },
+  "scores": [
+    {
+      "clue": "Some stop hating formal headgear (3,3)",
+      "expected": "TOP HAT",
+      "expected_type": "hidden",
+      "seconds": 281.5533526070012,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "TOP HAT",
+          "clue_type": "hidden",
+          "definition": "formal headgear",
+          "indicators": [
+            {
+              "text": "Some",
+              "meaning": "indicates the answer is hidden within the preceding words"
+            }
+          ],
+          "parts": [
+            "stop hating"
+          ],
+          "wordplay": "The answer is hidden in 'stoP HATing'.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Prize turned up in part of desk (6)",
+      "expected": "DRAWER",
+      "expected_type": "reversal",
+      "seconds": 300.0030777739994,
+      "result": null,
+      "error": "No answer within 300 seconds",
+      "correct": false
+    },
+    {
+      "clue": "Story has student in pan (4)",
+      "expected": "PLOT",
+      "expected_type": "container",
+      "seconds": 300.0033011630003,
+      "result": null,
+      "error": "No answer within 300 seconds",
+      "correct": false
+    },
+    {
+      "clue": "Taxi collecting king for seafood (4)",
+      "expected": "CRAB",
+      "expected_type": "container",
+      "seconds": 207.99393556299947,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CRAB",
+          "clue_type": "container",
+          "definition": "seafood",
+          "indicators": [
+            {
+              "text": "collecting",
+              "meaning": "indicates that one word is placed inside another"
+            }
+          ],
+          "parts": [
+            "CAB",
+            "R"
+          ],
+          "wordplay": "Taxi (CAB) collecting king (R) gives CRAB.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Doctor in the past with new mythical beast (6)",
+      "expected": "DRAGON",
+      "expected_type": "charade",
+      "seconds": 264.98381779900046,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DRAGON",
+          "clue_type": "charade",
+          "definition": "mythical beast",
+          "indicators": [
+            {
+              "text": "with",
+              "meaning": "placed after"
+            }
+          ],
+          "parts": [
+            "DR",
+            "AGO",
+            "N"
+          ],
+          "wordplay": "DR (Doctor) + AGO (in the past) + N (new) = DRAGON",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Motor with recreation ground where drivers stop (3,4)",
+      "expected": "CAR PARK",
+      "expected_type": "charade",
+      "seconds": 300.0044330419987,
+      "result": null,
+      "error": "No answer within 300 seconds",
+      "correct": false
+    },
+    {
+      "clue": "Small piece of furniture for horses' home (6)",
+      "expected": "STABLE",
+      "expected_type": "charade",
+      "seconds": 300.0031972959987,
+      "result": null,
+      "error": "No answer within 300 seconds",
+      "correct": false
+    },
+    {
+      "clue": "Broken team with son finds friends (5)",
+      "expected": "MATES",
+      "expected_type": "charade",
+      "seconds": 243.41815709100047,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "MATES",
+          "clue_type": "anagram",
+          "definition": "friends",
+          "indicators": [
+            {
+              "text": "Broken",
+              "meaning": "rearrange the letters"
+            }
+          ],
+          "parts": [
+            "team",
+            "s"
+          ],
+          "wordplay": "An anagram ('Broken') of 'team' and 's' (son) gives MATES.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    }
+  ]
+}

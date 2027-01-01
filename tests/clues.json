@@ -1,5 +1,5 @@
 {
-  "description": "Cryptic clues with known solutions, written for this project, for testing solvers and hints. 'clue' excludes the letter count, which is in 'enumeration'. 'definition' and 'indicators' are exact text from the clue. 'indicators' is empty when the clue has none.",
+  "description": "Cryptic clues with known solutions, written for this project, for testing solvers and hints. 'clue' excludes the letter count, which is in 'enumeration'. 'definition' and 'indicators' are exact text from the clue; 'indicators' is empty when the clue has none. 'parts' is the text the wordplay works on, as described in the Solution model. 'known_letters' is a pattern to give the solver, or null.",
   "clues": [
     {
       "clue": "Broken heart on our planet",
@@ -7,8 +7,14 @@
       "answer": "EARTH",
       "type": "anagram",
       "definition": "our planet",
-      "indicators": ["Broken"],
-      "wordplay": "Anagram ('broken') of HEART; 'on' links the wordplay to the definition."
+      "indicators": [
+        "Broken"
+      ],
+      "wordplay": "Anagram ('broken') of HEART; 'on' links the wordplay to the definition.",
+      "parts": [
+        "heart"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Pain felt by some teachers",
@@ -16,8 +22,14 @@
       "answer": "ACHE",
       "type": "hidden",
       "definition": "Pain",
-      "indicators": ["some"],
-      "wordplay": "Hidden in ('some') teACHErs; 'felt by' links the definition to the wordplay."
+      "indicators": [
+        "some"
+      ],
+      "wordplay": "Hidden in ('some') teACHErs; 'felt by' links the definition to the wordplay.",
+      "parts": [
+        "teachers"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Fit for a king, beer knocked back",
@@ -25,8 +37,14 @@
       "answer": "REGAL",
       "type": "reversal",
       "definition": "Fit for a king",
-      "indicators": ["knocked back"],
-      "wordplay": "LAGER ('beer') reversed ('knocked back')."
+      "indicators": [
+        "knocked back"
+      ],
+      "wordplay": "LAGER ('beer') reversed ('knocked back').",
+      "parts": [
+        "LAGER"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Angry about one servant",
@@ -34,8 +52,15 @@
       "answer": "MAID",
       "type": "container",
       "definition": "servant",
-      "indicators": ["about"],
-      "wordplay": "MAD ('angry') around ('about') I ('one')."
+      "indicators": [
+        "about"
+      ],
+      "wordplay": "MAD ('angry') around ('about') I ('one').",
+      "parts": [
+        "MAD",
+        "I"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Vehicle with favourite floor covering",
@@ -43,8 +68,15 @@
       "answer": "CARPET",
       "type": "charade",
       "definition": "floor covering",
-      "indicators": ["with"],
-      "wordplay": "CAR ('vehicle') + PET ('favourite')."
+      "indicators": [
+        "with"
+      ],
+      "wordplay": "CAR ('vehicle') + PET ('favourite').",
+      "parts": [
+        "CAR",
+        "PET"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Season to jump",
@@ -53,7 +85,11 @@
       "type": "double definition",
       "definition": "Season",
       "indicators": [],
-      "wordplay": "Two definitions: 'season' and 'to jump'."
+      "wordplay": "Two definitions: 'season' and 'to jump'.",
+      "parts": [
+        "to jump"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Purchase announced: so long!",
@@ -61,8 +97,14 @@
       "answer": "BYE",
       "type": "homophone",
       "definition": "so long!",
-      "indicators": ["announced"],
-      "wordplay": "Sounds like ('announced') BUY ('purchase')."
+      "indicators": [
+        "announced"
+      ],
+      "wordplay": "Sounds like ('announced') BUY ('purchase').",
+      "parts": [
+        "BUY"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Plate without front is overdue",
@@ -70,8 +112,14 @@
       "answer": "LATE",
       "type": "deletion",
       "definition": "overdue",
-      "indicators": ["without front"],
-      "wordplay": "PLATE without its first letter ('without front')."
+      "indicators": [
+        "without front"
+      ],
+      "wordplay": "PLATE without its first letter ('without front').",
+      "parts": [
+        "Plate"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Sailor to obtain goal",
@@ -80,7 +128,12 @@
       "type": "charade",
       "definition": "goal",
       "indicators": [],
-      "wordplay": "TAR ('sailor') + GET ('obtain')."
+      "wordplay": "TAR ('sailor') + GET ('obtain').",
+      "parts": [
+        "TAR",
+        "GET"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Dirty room redecorated as sleeping quarters",
@@ -88,8 +141,14 @@
       "answer": "DORMITORY",
       "type": "anagram",
       "definition": "sleeping quarters",
-      "indicators": ["redecorated"],
-      "wordplay": "Anagram ('redecorated') of DIRTY ROOM."
+      "indicators": [
+        "redecorated"
+      ],
+      "wordplay": "Anagram ('redecorated') of DIRTY ROOM.",
+      "parts": [
+        "Dirty room"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Celestial body, as leaders of some tribes always reckon",
@@ -97,8 +156,17 @@
       "answer": "STAR",
       "type": "acrostic",
       "definition": "Celestial body",
-      "indicators": ["leaders of"],
-      "wordplay": "First letters ('leaders') of Some Tribes Always Reckon."
+      "indicators": [
+        "leaders of"
+      ],
+      "wordplay": "First letters ('leaders') of Some Tribes Always Reckon.",
+      "parts": [
+        "some",
+        "tribes",
+        "always",
+        "reckon"
+      ],
+      "known_letters": null
     },
     {
       "clue": "Moment at home with saint and worker",
@@ -106,8 +174,249 @@
       "answer": "INSTANT",
       "type": "charade",
       "definition": "Moment",
-      "indicators": ["with", "and"],
-      "wordplay": "IN ('at home') + ST ('saint') + ANT ('worker')."
+      "indicators": [
+        "with",
+        "and"
+      ],
+      "wordplay": "IN ('at home') + ST ('saint') + ANT ('worker').",
+      "parts": [
+        "IN",
+        "ST",
+        "ANT"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Rice came mixed as a frozen dessert",
+      "enumeration": "3,5",
+      "answer": "ICE CREAM",
+      "type": "anagram",
+      "definition": "frozen dessert",
+      "indicators": [
+        "mixed"
+      ],
+      "wordplay": "Anagram ('mixed') of RICE CAME.",
+      "parts": [
+        "Rice came"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Moon starer reformed as scientist",
+      "enumeration": "10",
+      "answer": "ASTRONOMER",
+      "type": "anagram",
+      "definition": "scientist",
+      "indicators": [
+        "reformed"
+      ],
+      "wordplay": "Anagram ('reformed') of MOON STARER.",
+      "parts": [
+        "Moon starer"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Carthorse stumbling into group of musicians",
+      "enumeration": "9",
+      "answer": "ORCHESTRA",
+      "type": "anagram",
+      "definition": "group of musicians",
+      "indicators": [
+        "stumbling"
+      ],
+      "wordplay": "Anagram ('stumbling') of CARTHORSE.",
+      "parts": [
+        "Carthorse"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Some stop hating formal headgear",
+      "enumeration": "3,3",
+      "answer": "TOP HAT",
+      "type": "hidden",
+      "definition": "formal headgear",
+      "indicators": [
+        "Some"
+      ],
+      "wordplay": "Hidden in ('some') sTOP HATing.",
+      "parts": [
+        "stop hating"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Prize turned up in part of desk",
+      "enumeration": "6",
+      "answer": "DRAWER",
+      "type": "reversal",
+      "definition": "part of desk",
+      "indicators": [
+        "turned up"
+      ],
+      "wordplay": "REWARD ('prize') reversed ('turned up').",
+      "parts": [
+        "REWARD"
+      ],
+      "known_letters": "D____R"
+    },
+    {
+      "clue": "Story has student in pan",
+      "enumeration": "4",
+      "answer": "PLOT",
+      "type": "container",
+      "definition": "Story",
+      "indicators": [
+        "in"
+      ],
+      "wordplay": "L ('student') in POT ('pan').",
+      "parts": [
+        "POT",
+        "L"
+      ],
+      "known_letters": "P__T"
+    },
+    {
+      "clue": "Taxi collecting king for seafood",
+      "enumeration": "4",
+      "answer": "CRAB",
+      "type": "container",
+      "definition": "seafood",
+      "indicators": [
+        "collecting"
+      ],
+      "wordplay": "CAB ('taxi') around ('collecting') R ('king').",
+      "parts": [
+        "CAB",
+        "R"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Doctor in the past with new mythical beast",
+      "enumeration": "6",
+      "answer": "DRAGON",
+      "type": "charade",
+      "definition": "mythical beast",
+      "indicators": [
+        "with"
+      ],
+      "wordplay": "DR ('doctor') + AGO ('in the past') + N ('new').",
+      "parts": [
+        "DR",
+        "AGO",
+        "N"
+      ],
+      "known_letters": "D_A___"
+    },
+    {
+      "clue": "Motor with recreation ground where drivers stop",
+      "enumeration": "3,4",
+      "answer": "CAR PARK",
+      "type": "charade",
+      "definition": "where drivers stop",
+      "indicators": [
+        "with"
+      ],
+      "wordplay": "CAR ('motor') + PARK ('recreation ground').",
+      "parts": [
+        "CAR",
+        "PARK"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Small piece of furniture for horses' home",
+      "enumeration": "6",
+      "answer": "STABLE",
+      "type": "charade",
+      "definition": "horses' home",
+      "indicators": [],
+      "wordplay": "S ('small') + TABLE ('piece of furniture').",
+      "parts": [
+        "S",
+        "TABLE"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Broken team with son finds friends",
+      "enumeration": "5",
+      "answer": "MATES",
+      "type": "charade",
+      "definition": "friends",
+      "indicators": [
+        "Broken",
+        "with"
+      ],
+      "wordplay": "Anagram ('broken') of TEAM, giving MATE, + S ('son').",
+      "parts": [
+        "MATE",
+        "S"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Healthy water source",
+      "enumeration": "4",
+      "answer": "WELL",
+      "type": "double definition",
+      "definition": "Healthy",
+      "indicators": [],
+      "wordplay": "Two definitions: 'healthy' and 'water source'.",
+      "parts": [
+        "water source"
+      ],
+      "known_letters": "W___"
+    },
+    {
+      "clue": "Step, we hear, to look fixedly",
+      "enumeration": "5",
+      "answer": "STARE",
+      "type": "homophone",
+      "definition": "to look fixedly",
+      "indicators": [
+        "we hear"
+      ],
+      "wordplay": "Sounds like ('we hear') STAIR ('step').",
+      "parts": [
+        "STAIR"
+      ],
+      "known_letters": null
+    },
+    {
+      "clue": "Unfinished party is a role",
+      "enumeration": "4",
+      "answer": "PART",
+      "type": "deletion",
+      "definition": "a role",
+      "indicators": [
+        "Unfinished"
+      ],
+      "wordplay": "PARTY without its last letter ('unfinished').",
+      "parts": [
+        "party"
+      ],
+      "known_letters": "P___"
+    },
+    {
+      "clue": "Wicked, primarily, every villain in London",
+      "enumeration": "4",
+      "answer": "EVIL",
+      "type": "acrostic",
+      "definition": "Wicked",
+      "indicators": [
+        "primarily"
+      ],
+      "wordplay": "First letters ('primarily') of Every Villain In London.",
+      "parts": [
+        "every",
+        "villain",
+        "in",
+        "London"
+      ],
+      "known_letters": null
     }
   ]
 }

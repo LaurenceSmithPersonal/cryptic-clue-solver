@@ -1,0 +1,40 @@
+# Models the user can choose from. "options" are passed to the LangChain
+# model class, so use names that class accepts.
+
+default = "gpt-oss-20b"
+
+[[models]]
+id = "gpt-oss-20b"
+label = "GPT-OSS 20B (local)"
+provider = "ollama"
+name = "gpt-oss:20b"
+# Limited context and threads keep the laptop usable during a solve.
+options = { num_ctx = 8192, num_thread = 8, num_predict = 3000, temperature = 0, reasoning = "medium" }
+
+[[models]]
+id = "gemma4-26b"
+label = "Gemma 4 26B (local)"
+provider = "ollama"
+name = "gemma4:26b"
+options = { num_ctx = 8192, num_thread = 8, num_predict = 3000, temperature = 0, reasoning = true }
+
+[[models]]
+id = "hf-economy"
+label = "Qwen4 35B (remote, economy)"
+provider = "huggingface"
+name = "Qwen/Qwen4-35B-A3B"
+options = { max_new_tokens = 4000, temperature = 0.1 }
+
+[[models]]
+id = "hf-balanced"
+label = "GLM-5.3 (remote, balanced)"
+provider = "huggingface"
+name = "zai-org/GLM-5.3"
+options = { max_new_tokens = 4000, temperature = 0.1 }
+
+[[models]]
+id = "hf-premium"
+label = "Kimi K3.1 Pro (remote, premium)"
+provider = "huggingface"
+name = "moonshotai/Kimi-K3.1-Pro"
+options = { max_new_tokens = 4000, temperature = 0.1 }

@@ -80,12 +80,19 @@ Starting options for Hugging Face:
 
 Prices are from the Hugging Face router on 2026-12-31 and vary by provider. All
 three were listed with tool calling and structured output. The tiers are based
-on price; how well each model solves cryptic clues has not been tested yet, and
-the evaluation below may change the choices.
+on price. Only the economy model has been scored on cryptic clues so far (see
+[evaluation/README.md](evaluation/README.md)), and further results may change
+the choices.
 
 Local models must support tool calling. The development machine has 61 GB of
-RAM and no dedicated GPU, so local models are expected to be slower. The default
-local model will be chosen by testing.
+RAM and no dedicated GPU, so local models are slower. The default local model is
+`gpt-oss-20b`, chosen by testing.
+
+### Command line
+
+A command solves one clue and prints the full result, including the answer. It
+is for developing and debugging the solver, including stepping through it in
+VS Code. It does not give hints one at a time; that is what the web app is for.
 
 ### Other items  
 The web app should also have pages which explain:  
@@ -108,8 +115,8 @@ the effect of multiple agents can be seen.
 ## Success criteria
 
 - **Solve accuracy:** measured for each model on a fixed set of clues with
-  known answers, covering all the main clue types. Set a target once there is
-  a baseline.
+  known answers, covering all the main clue types. The target is at least 90%
+  of answers correct, and at least 95% of high-confidence answers correct.
 - **Hint quality:** hints are correct, useful and do not reveal the answer
   early. Leaks of the answer's text are checked automatically; quality is
   reviewed on a sample.
@@ -126,7 +133,9 @@ the effect of multiple agents can be seen.
   - The answer is not sent to the browser until the user reveals it.
   - Each clue has a limit on retries and model calls, to control cost.
 - Word lists, reference data and test clues must have licences that allow
-  their use here, including in a public repository if it becomes one.
+  their use here, including in a public repository if it becomes one. Sources
+  and licences are listed in
+  [SOURCES.md](src/cryptic_clue_solver/data/SOURCES.md).
 - The user must be able to cancel the solving process at any point to prevent it taking too long.
 - The user should also be able to set a solving / help cut off time in seconds. After this time the solving should be cancelled and an appropriate message shown to the user.  
 
@@ -142,8 +151,5 @@ the effect of multiple agents can be seen.
 
 ## Open questions
 
-- Which sources to use for the word list, thesaurus, reference lists and test
-  clues, given their licences.
-- Which local model to use by default.
 - How long a user will accept waiting for the first hint, particularly with
   local models.

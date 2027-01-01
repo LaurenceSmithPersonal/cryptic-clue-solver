@@ -7,11 +7,35 @@ authors = [
     { name = "Laurence Smith", email = "ls@laurencesmith.net" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "langchain>=1.7.1",
+    "langchain-huggingface>=1.3.0",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.6",
+    "pydantic-settings>=2.16.4",
+    "wn>=1.1.1",
+]
 
 [project.scripts]
-cryptic-clue-solver = "cryptic_clue_solver:main"
+cryptic-clue-solver = "cryptic_clue_solver.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import the evaluation scripts.
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not live'"
+markers = [
+    "live: needs a running Ollama server or a Hugging Face token",
+]
