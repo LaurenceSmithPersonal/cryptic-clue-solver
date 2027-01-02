@@ -1,5 +1,6 @@
 """The solver: propose a solution, verify it, and retry if it fails."""
 
+from collections.abc import Callable
 from typing import Annotated, Any, Literal, TypedDict
 
 from langchain_core.language_models import BaseChatModel
@@ -29,6 +30,15 @@ from cryptic_clue_solver.solver.verification import verify
 
 # Calls kept back at the end for submitting an answer and correcting it.
 _CLOSING_CALLS = 2
+
+_FIRST_PROGRESS = "Reading the clue"
+# What happens after each step of the graph. These are shown to the user, so
+# they must not say anything about the solution.
+_PROGRESS = {
+    "propose": "Looking something up or checking an idea",
+    "tools": "Thinking about what it found",
+    "verify": "That idea failed a check, so it is trying again",
+}
 
 
 class SolverState(TypedDict):
@@ -189,6 +199,7 @@ async def solve(
     option: ModelOption,
     settings: Settings,
     model: BaseChatModel | None = None,
+    on_progress: Callable[[str], None] | None = None,
 ) -> SolveResult:
     """Solve a clue.
 
@@ -199,6 +210,7 @@ async def solve(
         option: The configured model to use.
         settings: Settings holding the limits and connection details.
         model: A ready-made model to use instead of creating one.
+        on_progress: Called with a short message as each step starts.
 
     Returns:
         The best solution found and how it was reached.
@@ -221,6 +233,18 @@ async def solve(
     }
     # Each model call is followed by at most one other step.
     limit = 2 * settings.max_model_calls + 1
+    report = on_progress or (lambda _: None)
+    report(_FIRST_PROGRESS)
+    final = start
     with explain_model_errors(option):
-        final = await solver.ainvoke(start, {"recursion_limit": limit})
+        async for mode, chunk in solver.astream(
+            start,
+            {"recursion_limit": limit},
+            stream_mode=["updates", "values"],
+        ):
+            if mode == "values":
+                final = chunk
+            else:
+                for step in chunk:
+                    report(_PROGRESS[step])
     return final["result"]

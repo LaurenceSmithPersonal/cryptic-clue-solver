@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryptic Clue Solver</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="/">Cryptic Clue Solver</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Solve</a>
+      <a href="clue-types.html">Clue types</a>
+      <a href="reference.html">Reference lists</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Stuck on a clue?</h1>
+    <p>Get one hint at a time, and the answer only when you ask for it.</p>
+
+    <form id="clue-form">
+      <label for="clue">Clue</label>
+      <input id="clue" required maxlength="300" autocomplete="off"
+             placeholder="Broken heart on our planet">
+
+      <div class="columns">
+        <div>
+          <label for="enumeration">Letter count</label>
+          <input id="enumeration" maxlength="30" autocomplete="off"
+                 placeholder="5 or 3,5" aria-describedby="enumeration-help">
+          <p class="help" id="enumeration-help">Leave blank if the clue ends
+            with it, such as (3,5).</p>
+        </div>
+        <div>
+          <label for="letters">Known letters <span>(optional)</span></label>
+          <input id="letters" maxlength="150" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false"
+                 placeholder="E__T_" aria-describedby="letters-help">
+          <p class="help" id="letters-help">Use _ or ? for each gap.</p>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div>
+          <label for="model">Model</label>
+          <select id="model"></select>
+        </div>
+        <div>
+          <label for="time-limit">Time limit in seconds</label>
+          <input id="time-limit" type="number" min="1" required>
+        </div>
+      </div>
+
+      <button id="solve" type="submit">Get hints</button>
+    </form>
+
+    <p id="error" class="notice error" role="alert" hidden></p>
+
+    <section id="session" aria-labelledby="session-clue" hidden>
+      <h2 id="session-clue" tabindex="-1"></h2>
+      <p id="session-details" class="help"></p>
+
+      <div id="solving" hidden>
+        <progress aria-label="Solving"></progress>
+        <p id="timer" class="help"></p>
+        <button id="cancel" type="button" class="secondary">Cancel</button>
+      </div>
+      <p id="message" role="status"></p>
+      <p id="warning" class="notice" hidden></p>
+
+      <ol id="hints" aria-live="polite"></ol>
+      <button id="next-hint" type="button" hidden></button>
+
+      <form id="letters-form" hidden>
+        <label for="new-letters">Found more letters?</label>
+        <div class="inline">
+          <input id="new-letters" maxlength="150" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false"
+                 aria-describedby="new-letters-help">
+          <button type="submit" class="secondary">Update letters</button>
+        </div>
+        <p class="help" id="new-letters-help">The clue is solved again only if
+          the letters do not fit the current answer.</p>
+      </form>
+    </section>
+  </main>
+  <noscript><p class="notice">This page needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 How to build what is described in [scope.md](scope.md).
 
-**Status:** approved. Phases 1 and 2 (steps 1 to 6a) are complete.
+**Status:** approved. Phases 1 to 3 (steps 1 to 8) are complete.
 
 ## How to use this plan
 
@@ -138,12 +138,12 @@ tests/               tests and clues.json
 
 ### Phase 3: A usable app
 
-- [ ] **7. Sessions and API.** Start a solve, follow its progress, cancel it,
+- [x] **7. Sessions and API.** Start a solve, follow its progress, cancel it,
   reveal the next hint and update known letters. Apply the time limit. Updating
   known letters solves the clue again only if the current answer no longer fits.
   - Done when: tests show that sessions are separate, cancelling and timing
     out stop the work, and no response contains unrevealed hints.
-- [ ] **8. Web pages.** The main page has the clue form, model choice, time
+- [x] **8. Web pages.** The main page has the clue form, model choice, time
   limit, progress, cancel button, hints and low-confidence warning. Two more
   pages explain the clue types with examples and show the cryptic reference
   lists, both using the data from step 3.

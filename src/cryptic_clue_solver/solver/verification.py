@@ -51,8 +51,16 @@ def _phrases(text: str) -> list[str]:
     ]
 
 
-def _fit_problems(clue: Clue, answer: str) -> list[str]:
-    """Check the answer against the grid and the clue text."""
+def fit_problems(clue: Clue, answer: str) -> list[str]:
+    """Check the answer against the grid and the clue text.
+
+    Args:
+        clue: The clue being solved.
+        answer: The proposed answer.
+
+    Returns:
+        The first thing that is wrong, or an empty list.
+    """
     letters = letters_only(answer)
     if len(letters) != clue.length:
         return [
@@ -148,6 +156,29 @@ def _wordplay_problems(clue: Clue, solution: Solution) -> list[str]:
     return problems
 
 
+def find_source(part: str, text: str) -> str | None:
+    """Find the words that a part of the wordplay comes from.
+
+    Args:
+        part: A piece of the wordplay, such as "CAR".
+        text: The clue, or the section of it to search.
+
+    Returns:
+        The words, such as "Vehicle", or None if there is no known link.
+    """
+    target = letters_only(part)
+    return next(
+        (
+            phrase
+            for phrase in _phrases(text)
+            if target
+            in map(letters_only, (phrase, *abbreviations_for(phrase)))
+            or target in map(letters_only, related_words(phrase))
+        ),
+        None,
+    )
+
+
 def _is_grounded(part: str, clue: Clue) -> bool:
     """Check that a part of the wordplay comes from words in the clue.
 
@@ -155,11 +186,8 @@ def _is_grounded(part: str, clue: Clue) -> bool:
     prove little unless each one is linked to the clue.
     """
     target = letters_only(part)
-    return target in letters_only(clue.text) and len(target) > 2 or any(
-        target in map(letters_only, (phrase, *abbreviations_for(phrase)))
-        or target in map(letters_only, related_words(phrase))
-        for phrase in _phrases(clue.text)
-    )
+    printed = len(target) > 2 and target in letters_only(clue.text)
+    return printed or find_source(part, clue.text) is not None
 
 
 def _confidence(clue: Clue, solution: Solution) -> Confidence:
@@ -190,7 +218,7 @@ def verify(clue: Clue, solution: Solution) -> Report:
         The problems found and the resulting confidence.
     """
     problems = [
-        *_fit_problems(clue, solution.answer),
+        *fit_problems(clue, solution.answer),
         *_quote_problems(clue, solution),
         *_overlap_problems(clue, solution),
         *_wordplay_problems(clue, solution),

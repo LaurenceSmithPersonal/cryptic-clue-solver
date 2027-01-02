@@ -8,16 +8,19 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi>=0.170.9",
     "langchain>=1.7.1",
     "langchain-huggingface>=1.3.0",
     "langchain-ollama>=1.2.0",
     "langgraph>=1.3.6",
     "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
     "wn>=1.1.1",
 ]
 
 [project.scripts]
 cryptic-clue-solver = "cryptic_clue_solver.cli:main"
+cryptic-clue-solver-web = "cryptic_clue_solver.api:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

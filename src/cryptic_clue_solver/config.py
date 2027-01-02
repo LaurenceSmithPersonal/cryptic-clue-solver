@@ -23,6 +23,10 @@ class Settings(BaseSettings):
         ollama_base_url: Address of the Ollama server.
         max_attempts: Solutions the solver may submit for one clue.
         max_model_calls: Model requests the solver may make for one clue.
+        default_time_limit: Seconds allowed for a solve unless the user
+            chooses otherwise.
+        max_time_limit: The longest time limit that a user may choose.
+        web_port: Port for the web app.
     """
 
     model_config = SettingsConfigDict(
@@ -33,6 +37,9 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     max_attempts: int = Field(default=3, ge=1)
     max_model_calls: int = Field(default=10, ge=1)
+    default_time_limit: int = Field(default=300, ge=1)
+    max_time_limit: int = Field(default=1800, ge=1)
+    web_port: int = Field(default=8000, ge=1, le=65535)
 
 
 class ModelOption(BaseModel):

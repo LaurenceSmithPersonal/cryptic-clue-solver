@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import Any
 
 import httpx
 from huggingface_hub.errors import HfHubHTTPError, InferenceTimeoutError
@@ -15,6 +16,27 @@ from cryptic_clue_solver.config import ModelOption, Settings
 
 class ModelUnavailableError(RuntimeError):
     """Raised with a message for the user when a model cannot be used."""
+
+
+class BatchedChatOllama(ChatOllama):
+    """An Ollama model whose prompt batch size can be set.
+
+    Ollama only notices a cancelled request between batches. Its default size
+    can take half a minute on a processor, during which cancelling appears to
+    do nothing. ChatOllama has no setting for this.
+
+    Attributes:
+        num_batch: Prompt tokens to process at a time.
+    """
+
+    num_batch: int | None = None
+
+    def _chat_params(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        """Add the batch size to the request."""
+        params = super()._chat_params(*args, **kwargs)
+        if self.num_batch is not None:
+            params["options"]["num_batch"] = self.num_batch
+        return params
 
 
 def create_chat_model(
@@ -33,7 +55,7 @@ def create_chat_model(
         ModelUnavailableError: If a remote model is chosen without a token.
     """
     if option.provider == "ollama":
-        return ChatOllama(
+        return BatchedChatOllama(
             model=option.name,
             base_url=settings.ollama_base_url,
             **option.options,

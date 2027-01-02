@@ -8,15 +8,16 @@ id = "gpt-oss-20b"
 label = "GPT-OSS 20B (local)"
 provider = "ollama"
 name = "gpt-oss:20b"
-# Limited context and threads keep the laptop usable during a solve.
-options = { num_ctx = 8192, num_thread = 8, num_predict = 3000, temperature = 0, reasoning = "medium" }
+# Limited context and threads keep the laptop usable during a solve. Small
+# batches let a cancelled solve stop within a few seconds.
+options = { num_ctx = 8192, num_thread = 8, num_batch = 128, num_predict = 3000, temperature = 0, reasoning = "medium" }
 
 [[models]]
 id = "gemma4-26b"
 label = "Gemma 4 26B (local)"
 provider = "ollama"
 name = "gemma4:26b"
-options = { num_ctx = 8192, num_thread = 8, num_predict = 3000, temperature = 0, reasoning = true }
+options = { num_ctx = 8192, num_thread = 8, num_batch = 128, num_predict = 3000, temperature = 0, reasoning = true }
 
 [[models]]
 id = "hf-economy"

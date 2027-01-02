@@ -224,3 +224,22 @@ async def test_cancelling_stops_the_model(
     with pytest.raises(asyncio.CancelledError):
         await task
     assert model.cancelled
+
+
+async def test_reports_progress_without_clues(
+    clue: Clue,
+    option: ModelOption,
+    settings: Settings,
+    make_solution: MakeSolution,
+) -> None:
+    """Each step is reported, without saying what was found."""
+    model = ScriptedModel(
+        replies=[
+            call("find_anagrams", {"text": "heart"}),
+            submit(make_solution("EARTH")),
+        ]
+    )
+    messages: list[str] = []
+    await solve(clue, option, settings, model, messages.append)
+    assert len(messages) == 5
+    assert not any("earth" in text.lower() for text in messages)

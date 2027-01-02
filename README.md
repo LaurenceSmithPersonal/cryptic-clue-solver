@@ -3,8 +3,8 @@ It doesn't immediately give the answer, but gives hints to help the user work ou
 Uses a html / javascript front end and a python backend.  
 This is built as a way to practice using agentic AI and LangChain/LangGraph.   
 
-**Status:** in development. The solver works from the command line. The web page
-and step-by-step hints are not built yet. See [scope.md](scope.md) for the aims
+**Status:** in development. The web app gives step-by-step hints. Chat is not
+built yet. See [scope.md](scope.md) for the aims
 and [plan.md](plan.md) for progress.
 
 ## Setup
@@ -40,7 +40,20 @@ From the project folder:
    chmod 600 ~/.config/cryptic-clue-solver/.env
    ```
 
-## Solve a clue
+## Run the web app
+
+```bash
+uv run cryptic-clue-solver-web
+```
+
+Open <http://localhost:8000>. Only this computer can reach it. Press Ctrl+C in
+the terminal to stop it.
+
+Enter a clue, then reveal one hint at a time. You can cancel a solve, set its
+time limit, or add letters as you find them. To use another port, set
+`WEB_PORT`.
+
+## Solve a clue from the command line
 
 The command prints the full solution, **including the answer**. Put the letter
 count in brackets at the end of the clue:
@@ -79,6 +92,8 @@ In the result, `status` shows whether the solution passed the checks and
    [verification.py](src/cryptic_clue_solver/solver/verification.py).
 3. Open **Run and Debug**, choose **Solve a clue** and press F5.
 4. Enter the clue, choose a model and enter any known letters.
+
+To debug the web app instead, choose **Run the web app**.
 
 LangGraph runs the solver's steps itself, so set a breakpoint in each step you
 want to see and press F5 to move between them.

@@ -18,6 +18,16 @@
                 "--letters",
                 "${input:letters}"
             ]
+        },
+        {
+            "name": "Run the web app",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "cryptic_clue_solver.api",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
         }
     ],
     "inputs": [

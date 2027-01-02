@@ -3,6 +3,7 @@
 import httpx
 import pytest
 from huggingface_hub.errors import HfHubHTTPError
+from langchain_core.messages import HumanMessage
 from langchain_huggingface import ChatHuggingFace
 from langchain_ollama import ChatOllama
 from ollama import ResponseError
@@ -106,3 +107,13 @@ def test_other_errors_are_not_hidden(local: ModelOption) -> None:
     """Programming mistakes are not reported as model problems."""
     with pytest.raises(KeyError), explain_model_errors(local):
         raise KeyError("bug")
+
+
+def test_batch_size_is_sent_to_ollama(local: ModelOption) -> None:
+    """The batch size reaches Ollama alongside the usual options."""
+    options = local.options | {"num_batch": 128}
+    model = create_chat_model(
+        local.model_copy(update={"options": options}), Settings(_env_file=None)
+    )
+    sent = model._chat_params([HumanMessage("Hello")])["options"]
+    assert (sent["num_batch"], sent["num_ctx"]) == (128, 2048)
