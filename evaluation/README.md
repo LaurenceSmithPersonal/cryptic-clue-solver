@@ -28,6 +28,25 @@ models ran on a laptop without a dedicated GPU, using 8 threads.
   have changed them.
 - GLM-5.3 and Kimi K3.1 Pro have not been scored, to avoid the cost.
 
+## After the anagram fixes, 2027-01-02
+
+ARMOURED CAR was added, making 28 clues. Wrong anagrams now get a clearer
+explanation, word breaks are checked, and an anagram's indicator cannot be part
+of its letters.
+
+| Model | Clues | Correct | Correct type | Typical time | Longest |
+| --- | --- | --- | --- | --- | --- |
+| Qwen4 35B (remote, economy) | All 28 | 27 | 27 | 2s | 36s |
+
+- The miss was PLOT (low confidence). Every high and medium confidence answer
+  was correct.
+- A run minutes earlier, before the explanation was also added to rejected
+  submissions, scored 25. It missed MAID, PLOT and BYE. BYE was given as BUY
+  with medium confidence, and varies from run to run with the old code too.
+- The local models have not been rerun.
+
+## Limits
+
 These clues were written for the project and are easier than those in many
 newspapers. Each model was scored once per clue, and results vary between
 runs, so small differences mean little.

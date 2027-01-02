@@ -15,10 +15,25 @@ def test_check_wordplay() -> None:
     )
 
 
+def test_wrong_anagram_is_explained() -> None:
+    """A misspelled anagram gets the letters at fault and the real one."""
+    result = toolbox.check_wordplay.invoke(
+        {
+            "clue_type": "anagram",
+            "parts": ["our mad carer"],
+            "answer": "ARMORED CAR",
+        }
+    )
+    assert result.startswith("Wrong")
+    assert "Unused letters: U. Extra letters: none." in result
+    assert "armoured car" in result
+
+
 def test_find_anagrams() -> None:
     """Anagrams come from the real word list."""
     result = toolbox.find_anagrams.invoke({"text": "heart"})
     assert "earth" in result.lower()
+    assert "Copy the spelling" in result
     assert toolbox.find_anagrams.invoke({"text": "zzz"}) == "Nothing found."
 
 

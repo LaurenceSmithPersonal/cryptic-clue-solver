@@ -7,7 +7,10 @@ from functools import lru_cache
 from importlib import resources
 from typing import Self
 
-from cryptic_clue_solver.tools.letters import letters_only
+from cryptic_clue_solver.tools.letters import (
+    letter_differences,
+    letters_only,
+)
 
 
 class WordList:
@@ -79,3 +82,25 @@ class WordList:
             ).items()
             if candidate != letters and sorted(candidate) == wanted
         ]
+
+
+def explain_wrong_anagram(source: str, answer: str) -> str:
+    """Say how an attempted anagram is wrong.
+
+    Models often misspell an answer they have already been given, so this
+    names the letters at fault and repeats the real anagrams.
+
+    Args:
+        source: The letters to rearrange.
+        answer: The attempted anagram.
+
+    Returns:
+        The unused letters, extra letters and listed anagrams.
+    """
+    unused, extra = letter_differences(source, answer)
+    listed = ", ".join(WordList.load().anagrams(source))
+    return (
+        f"Unused letters: {' '.join(unused) or 'none'}. "
+        f"Extra letters: {' '.join(extra) or 'none'}. "
+        f"Listed anagrams: {listed or 'none'}."
+    )

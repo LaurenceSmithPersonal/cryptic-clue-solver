@@ -7,6 +7,7 @@ punctuation and accents.
 
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Sequence
 
 
@@ -47,6 +48,24 @@ def is_anagram(source: str, answer: str) -> bool:
     """
     before, after = letters_only(source), letters_only(answer)
     return before != after and sorted(before) == sorted(after)
+
+
+def letter_differences(source: str, answer: str) -> tuple[str, str]:
+    """Compare the letters of an attempted anagram.
+
+    Args:
+        source: The letters to rearrange.
+        answer: The attempted anagram.
+
+    Returns:
+        The source letters left unused, then the extra letters in the answer.
+    """
+    before = Counter(letters_only(source))
+    after = Counter(letters_only(answer))
+    return (
+        "".join((before - after).elements()),
+        "".join((after - before).elements()),
+    )
 
 
 def is_hidden(source: str, answer: str) -> bool:

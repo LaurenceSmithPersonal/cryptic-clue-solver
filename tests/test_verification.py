@@ -82,3 +82,62 @@ def test_confidence(
     report = verify(make_clue(answer), make_solution(answer, **changes))
     assert report.problems == []
     assert report.confidence == expected
+
+
+@pytest.mark.parametrize("answer", ["ARM OURED CAR", "ARMOUREDCAR"])
+def test_word_breaks_must_fit(
+    answer: str, make_clue: MakeClue, make_solution: MakeSolution
+) -> None:
+    """The right letters with the wrong word breaks are rejected."""
+    solution = make_solution("ARMOURED CAR", answer=answer)
+    problems = verify(make_clue("ARMOURED CAR"), solution).problems
+    assert len(problems) == 1
+    assert "do not fit (8,3)" in problems[0]
+
+
+def test_hyphens_are_word_breaks(make_solution: MakeSolution) -> None:
+    """A hyphen separates words in the same way as a space."""
+    clue = Clue.parse("Disposition of our mad carer protected vehicle (8-3)")
+    solution = make_solution("ARMOURED CAR", answer="armoured-car")
+    assert verify(clue, solution).problems == []
+
+
+@pytest.mark.parametrize("parts", [["our mad carer"], ["ourmadcarer"]])
+@pytest.mark.parametrize(
+    ("indicator", "overlaps"),
+    [("mad", True), ("our mad carer", True), ("Disposition of", False)],
+)
+def test_indicator_outside_anagram(
+    parts: list[str],
+    indicator: str,
+    overlaps: bool,
+    make_clue: MakeClue,
+    make_solution: MakeSolution,
+) -> None:
+    """An indicator cannot also supply letters for the anagram."""
+    solution = make_solution(
+        "ARMOURED CAR",
+        parts=parts,
+        indicators=[{"text": indicator, "meaning": "anagram"}],
+    )
+    problems = verify(make_clue("ARMOURED CAR"), solution).problems
+    assert any("overlaps" in problem for problem in problems) is overlaps
+
+
+def test_repeated_word_can_be_indicator(make_solution: MakeSolution) -> None:
+    """A word that is printed twice can be used once in each role."""
+    clue = Clue.parse("Mad our mad carer protected vehicle (8,3)")
+    solution = make_solution(
+        "ARMOURED CAR", indicators=[{"text": "Mad", "meaning": "anagram"}]
+    )
+    assert verify(clue, solution).problems == []
+
+
+def test_misspelled_anagram_is_explained(
+    make_clue: MakeClue, make_solution: MakeSolution
+) -> None:
+    """The rejection names the missing letter and the real anagram."""
+    solution = make_solution("ARMOURED CAR", answer="ARMOURD CAR")
+    problems = " ".join(verify(make_clue("ARMOURED CAR"), solution).problems)
+    assert "Unused letters: E." in problems
+    assert "armoured car" in problems

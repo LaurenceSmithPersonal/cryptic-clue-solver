@@ -68,6 +68,15 @@ def test_deletion_positions(answer: str) -> None:
     assert letters.is_deletion("plate", answer)
 
 
+def test_letter_differences() -> None:
+    """Unused and extra letters are both found."""
+    assert letters.letter_differences("our mad carer", "ARMORED CAR") == (
+        "U",
+        "",
+    )
+    assert letters.letter_differences("heart", "earths") == ("", "S")
+
+
 def test_container_needs_two_parts() -> None:
     """A container with the wrong number of parts fails."""
     assert not letters.check_wordplay("container", ["CAT"], "COAT")

@@ -14,10 +14,16 @@ from cryptic_clue_solver.tools.thesaurus import (
     related_words,
     supports_definition,
 )
-from cryptic_clue_solver.tools.words import WordList
+from cryptic_clue_solver.tools.words import (
+    WordList,
+    explain_wrong_anagram,
+)
 
 # These work on words that are printed in the clue.
 _USES_CLUE_WORDS = {ClueType.ANAGRAM, ClueType.HIDDEN, ClueType.ACROSTIC}
+
+# Every letter of the parts is used, so none is left over for an indicator.
+_USES_EVERY_PART_WORD = {ClueType.ANAGRAM, ClueType.ACROSTIC}
 
 _LONGEST_PHRASE = 4
 
@@ -53,6 +59,11 @@ def _fit_problems(clue: Clue, answer: str) -> list[str]:
             f"{answer} has {len(letters)} letters, but the answer needs "
             f"{clue.length}."
         ]
+    words = [letters_only(word) for word in re.split(r"[\s-]+", answer)]
+    if tuple(len(word) for word in words if word) != clue.word_lengths:
+        return [
+            f"The word breaks in {answer} do not fit ({clue.enumeration})."
+        ]
     if not matches_pattern(answer, clue.pattern):
         return [f"{answer} does not fit the known letters {clue.pattern}."]
     if letters in {letters_only(word) for word in _phrases(clue.text)}:
@@ -80,6 +91,35 @@ def _quote_problems(clue: Clue, solution: Solution) -> list[str]:
     return problems
 
 
+def _outside_parts(clue: Clue, parts: list[str]) -> list[str]:
+    """Return the letters of each stretch of the clue not used by the parts."""
+    remaining = clue.text
+    for part in parts:
+        letters = letters_only(part)
+        if letters:
+            # Models may run the words of a part together, so allow for gaps.
+            pattern = rf"\b{'[^A-Z]*'.join(letters)}\b"
+            remaining = re.sub(
+                pattern, "|", remaining, count=1, flags=re.IGNORECASE
+            )
+    return [letters_only(stretch) for stretch in remaining.split("|")]
+
+
+def _overlap_problems(clue: Clue, solution: Solution) -> list[str]:
+    """Check that no indicator is also part of the letters being used."""
+    if solution.clue_type not in _USES_EVERY_PART_WORD:
+        return []
+    text = letters_only(clue.text)
+    outside = _outside_parts(clue, solution.parts)
+    return [
+        f"The indicator '{indicator.text}' overlaps the parts "
+        f"{solution.parts}. Choose other words as the indicator."
+        for indicator in solution.indicators
+        if (letters := letters_only(indicator.text)) in text
+        and not any(letters in stretch for stretch in outside)
+    ]
+
+
 def _wordplay_problems(clue: Clue, solution: Solution) -> list[str]:
     """Check that the wordplay is explained and gives the answer."""
     problems = []
@@ -89,10 +129,14 @@ def _wordplay_problems(clue: Clue, solution: Solution) -> list[str]:
         solution.clue_type, solution.parts, solution.answer
     )
     if result is False:
-        problems.append(
+        problem = (
             f"The parts {solution.parts} do not give {solution.answer} as "
             f"a clue of type '{solution.clue_type}'."
         )
+        if solution.clue_type == ClueType.ANAGRAM:
+            source = " ".join(solution.parts)
+            problem += f" {explain_wrong_anagram(source, solution.answer)}"
+        problems.append(problem)
     if solution.clue_type in _USES_CLUE_WORDS:
         text = letters_only(clue.text)
         # Anagrams may include an abbreviation, so short parts are allowed.
@@ -148,6 +192,7 @@ def verify(clue: Clue, solution: Solution) -> Report:
     problems = [
         *_fit_problems(clue, solution.answer),
         *_quote_problems(clue, solution),
+        *_overlap_problems(clue, solution),
         *_wordplay_problems(clue, solution),
     ]
     if problems:

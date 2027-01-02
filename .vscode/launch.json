@@ -5,6 +5,7 @@
             "name": "Solve a clue",
             "type": "debugpy",
             "request": "launch",
+            "purpose": ["debug-in-terminal"],
             "module": "cryptic_clue_solver.cli",
             "python": "${workspaceFolder}/.venv/bin/python",
             "cwd": "${workspaceFolder}",

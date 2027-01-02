@@ -417,6 +417,21 @@
         "London"
       ],
       "known_letters": null
+    },
+    {
+      "clue": "Disposition of our mad carer protected vehicle",
+      "enumeration": "8,3",
+      "answer": "ARMOURED CAR",
+      "type": "anagram",
+      "definition": "protected vehicle",
+      "indicators": [
+        "disposition"
+      ],
+      "wordplay": "Anagram ('disposition') of OUR MAD CARER.",
+      "parts": [
+        "OUR MAD CARER"
+      ],
+      "known_letters": null
     }
   ]
 }

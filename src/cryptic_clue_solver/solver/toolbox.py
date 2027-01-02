@@ -4,7 +4,10 @@ from langchain_core.tools import BaseTool, tool
 
 from cryptic_clue_solver.models import ClueType, Solution
 from cryptic_clue_solver.tools import letters, reference, thesaurus
-from cryptic_clue_solver.tools.words import WordList
+from cryptic_clue_solver.tools.words import (
+    WordList,
+    explain_wrong_anagram,
+)
 
 # Long lists use up a local model's limited context.
 MAX_RESULTS = 40
@@ -34,7 +37,12 @@ def check_wordplay(clue_type: ClueType, parts: list[str], answer: str) -> str:
     result = letters.check_wordplay(clue_type, parts, answer)
     if result is None:
         return "This type cannot be checked from letters alone."
-    return "Correct." if result else "Wrong: the letters do not work."
+    if result:
+        return "Correct."
+    message = "Wrong: the letters do not work."
+    if clue_type == ClueType.ANAGRAM:
+        message += f" {explain_wrong_anagram(' '.join(parts), answer)}"
+    return message
 
 
 @tool
@@ -44,7 +52,10 @@ def find_anagrams(text: str) -> str:
     Args:
         text: The letters to rearrange.
     """
-    return _listing(WordList.load().anagrams(text))
+    found = WordList.load().anagrams(text)
+    if not found:
+        return _listing(found)
+    return f"{_listing(found)}. Copy the spelling letter for letter."
 
 
 @tool

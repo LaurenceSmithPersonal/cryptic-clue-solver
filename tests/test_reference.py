@@ -23,6 +23,12 @@ def test_indicators() -> None:
     assert reference.clue_types_for("zebra") == []
 
 
+def test_disposition_indicates_an_anagram() -> None:
+    """The word is found with or without "of"."""
+    for phrase in ("Disposition", "disposition of"):
+        assert ClueType.ANAGRAM in reference.clue_types_for(phrase)
+
+
 def test_entries_can_be_looked_up() -> None:
     """Every entry is stored in the form that lookups use."""
     for phrase, short_forms in reference.all_abbreviations().items():

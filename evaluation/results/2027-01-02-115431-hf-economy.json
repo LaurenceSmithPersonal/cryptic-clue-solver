@@ -1,0 +1,822 @@
+{
+  "model": {
+    "id": "hf-economy",
+    "label": "Qwen4 35B (remote, economy)",
+    "provider": "huggingface",
+    "name": "Qwen/Qwen4-35B-A3B",
+    "options": {
+      "max_new_tokens": 4000,
+      "temperature": 0.1
+    }
+  },
+  "scores": [
+    {
+      "clue": "Broken heart on our planet (5)",
+      "expected": "EARTH",
+      "expected_type": "anagram",
+      "seconds": 1.8526581620099023,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "EARTH",
+          "clue_type": "anagram",
+          "definition": "on our planet",
+          "indicators": [],
+          "parts": [
+            "heart"
+          ],
+          "wordplay": "'Broken' is the anagram indicator, applied to HEART ('heart'), giving EARTH, which means 'our planet'.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Pain felt by some teachers (4)",
+      "expected": "ACHE",
+      "expected_type": "hidden",
+      "seconds": 3.51902034599334,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "ACHE",
+          "clue_type": "hidden",
+          "definition": "Pain",
+          "indicators": [],
+          "parts": [
+            "some teachers"
+          ],
+          "wordplay": "The answer is hidden in the clue: sOME TEAchers contains O-TE-A... specifically the letters of ACHE appear consecutively across \"som**e Teache**rs\" \u2014 wait, precisely: \"some teachers\" contains the consecutive letters ...tEACh... Actually ACHE is found spanning \"somE TEAchers\": E (end of 'some') + CHE (start of 'teachers'). The indicator 'felt by' signals that the pain is found within the phrase.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Fit for a king, beer knocked back (5)",
+      "expected": "REGAL",
+      "expected_type": "reversal",
+      "seconds": 3.4267588189977687,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "REGAL",
+          "clue_type": "reversal",
+          "definition": "Fit for a king",
+          "indicators": [
+            {
+              "text": "knocked back",
+              "meaning": "reversal indicator - the word is read backwards"
+            }
+          ],
+          "parts": [
+            "LAGER"
+          ],
+          "wordplay": "\"Beer\" gives LAGER, and \"knocked back\" indicates it is reversed (back), giving REGAL, which means \"fit for a king\".",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Angry about one servant (4)",
+      "expected": "MAID",
+      "expected_type": "container",
+      "seconds": 25.592870691005373,
+      "result": {
+        "status": "unverified",
+        "solution": {
+          "answer": "IRK",
+          "clue_type": "charade",
+          "definition": "Angry",
+          "indicators": [],
+          "parts": [
+            "one",
+            "servant"
+          ],
+          "wordplay": "IRK = IR ('one', the Roman numeral for one) + K (servant, i.e. lackey/kirk-servant... standard cryptic 'servant' = K, as in 'K' for knave/servant). 'About' simply links the two parts.",
+          "certainty": "low"
+        },
+        "confidence": "low",
+        "problems": [
+          "IRK has 3 letters, but the answer needs 4.",
+          "The parts ['one', 'servant'] do not give IRK as a clue of type 'charade'."
+        ],
+        "attempts": 3,
+        "model_calls": 5
+      },
+      "error": null,
+      "correct": false
+    },
+    {
+      "clue": "Vehicle with favourite floor covering (6)",
+      "expected": "CARPET",
+      "expected_type": "charade",
+      "seconds": 4.4857577009970555,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CARPET",
+          "clue_type": "charade",
+          "definition": "floor covering",
+          "indicators": [],
+          "parts": [
+            "CAR",
+            "PET"
+          ],
+          "wordplay": "CAR (vehicle) + PET (favourite) = CARPET, a floor covering.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Season to jump (6)",
+      "expected": "SPRING",
+      "expected_type": "double definition",
+      "seconds": 4.178124961996218,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "SPRING",
+          "clue_type": "double definition",
+          "definition": "Season",
+          "indicators": [],
+          "parts": [
+            "to jump"
+          ],
+          "wordplay": "Double definition: 'Season' = SPRING, and 'to jump' = SPRING (a verb meaning to leap).",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Purchase announced: so long! (3)",
+      "expected": "BYE",
+      "expected_type": "homophone",
+      "seconds": 2.403385134995915,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "BUY",
+          "clue_type": "homophone",
+          "definition": "Purchase",
+          "indicators": [
+            {
+              "text": "announced",
+              "meaning": "signals a homophone: the answer sounds like the word given"
+            },
+            {
+              "text": "so long!",
+              "meaning": "BYE, the farewell said by the solver"
+            }
+          ],
+          "parts": [
+            "BYE"
+          ],
+          "wordplay": "Definition: 'Purchase' = BUY. Wordplay: 'so long!' gives BYE (farewell), and 'announced' shows it is a homophone: BYE sounds like BUY.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": false
+    },
+    {
+      "clue": "Plate without front is overdue (4)",
+      "expected": "LATE",
+      "expected_type": "deletion",
+      "seconds": 1.6325483699911274,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "LATE",
+          "clue_type": "deletion",
+          "definition": "overdue",
+          "indicators": [],
+          "parts": [
+            "PLATE"
+          ],
+          "wordplay": "PLATE without its front (first letter P) = LATE, meaning overdue.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Sailor to obtain goal (6)",
+      "expected": "TARGET",
+      "expected_type": "charade",
+      "seconds": 12.574995800998295,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "TARGET",
+          "clue_type": "charade",
+          "definition": "goal",
+          "indicators": [],
+          "parts": [
+            "TAR",
+            "GET"
+          ],
+          "wordplay": "Definition: 'goal' = TARGET. Wordplay is a charade: TAR ('sailor', slang for a sailor) + GET ('to obtain') = TARGET.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 9
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Dirty room redecorated as sleeping quarters (9)",
+      "expected": "DORMITORY",
+      "expected_type": "anagram",
+      "seconds": 3.2180504800053313,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DORMITORY",
+          "clue_type": "anagram",
+          "definition": "sleeping quarters",
+          "indicators": [
+            {
+              "text": "redecorated",
+              "meaning": "anagram indicator"
+            }
+          ],
+          "parts": [
+            "dirty room"
+          ],
+          "wordplay": "The answer is an anagram of 'DIRTY ROOM' (9 letters), signalled by 'redecorated'. DORMITORY means sleeping quarters.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Celestial body, as leaders of some tribes always reckon (4)",
+      "expected": "STAR",
+      "expected_type": "acrostic",
+      "seconds": 4.9565224289981415,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "STAR",
+          "clue_type": "acrostic",
+          "definition": "Celestial body",
+          "indicators": [],
+          "parts": [
+            "some",
+            "tribes",
+            "always",
+            "reckon"
+          ],
+          "wordplay": "'leaders of' indicates taking the first letters of the following words: Some, Tribes, Always, Reckon = S, T, A, R = STAR, a celestial body.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Moment at home with saint and worker (7)",
+      "expected": "INSTANT",
+      "expected_type": "charade",
+      "seconds": 2.0313831139937975,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "INSTANT",
+          "clue_type": "charade",
+          "definition": "Moment",
+          "indicators": [
+            {
+              "text": "at home",
+              "meaning": "gives IN"
+            },
+            {
+              "text": "saint",
+              "meaning": "gives ST, standard abbreviation for saint"
+            },
+            {
+              "text": "worker",
+              "meaning": "gives ANT, the insect"
+            }
+          ],
+          "parts": [
+            "IN",
+            "ST",
+            "ANT"
+          ],
+          "wordplay": "Definition: 'Moment' = INSTANT. Wordplay is a charade: IN ('at home') + ST (standard abbreviation for 'saint') + ANT ('worker', the insect). Together they give INSTANT.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Rice came mixed as a frozen dessert (3,5)",
+      "expected": "ICE CREAM",
+      "expected_type": "anagram",
+      "seconds": 1.864208379003685,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "ICE CREAM",
+          "clue_type": "anagram",
+          "definition": "frozen dessert",
+          "indicators": [
+            {
+              "text": "mixed",
+              "meaning": "signals the anagram wordplay"
+            }
+          ],
+          "parts": [
+            "Rice came"
+          ],
+          "wordplay": "Anagram of 'Rice came' (indicated by 'mixed') gives ICE CREAM, which is the frozen dessert defined at the end of the clue.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Moon starer reformed as scientist (10)",
+      "expected": "ASTRONOMER",
+      "expected_type": "anagram",
+      "seconds": 1.9186312169913435,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "ASTRONOMER",
+          "clue_type": "anagram",
+          "definition": "scientist",
+          "indicators": [],
+          "parts": [
+            "Moon starer"
+          ],
+          "wordplay": "Anagram of \"Moon starer\" (indicated by \"reformed\") gives ASTRONOMER, a scientist.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Carthorse stumbling into group of musicians (9)",
+      "expected": "ORCHESTRA",
+      "expected_type": "anagram",
+      "seconds": 3.2926655850023963,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "ORCHESTRA",
+          "clue_type": "anagram",
+          "definition": "group of musicians",
+          "indicators": [
+            {
+              "text": "stumbling",
+              "meaning": "letters are mixed up (anagram)"
+            }
+          ],
+          "parts": [
+            "CARTHORSE"
+          ],
+          "wordplay": "The definition is 'group of musicians'. The word CARTHORSE ('carthorse') is anagrammed ('stumbling') to give ORCHESTRA, a group of musicians.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Some stop hating formal headgear (3,3)",
+      "expected": "TOP HAT",
+      "expected_type": "hidden",
+      "seconds": 2.0405170519952662,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "TOP HAT",
+          "clue_type": "hidden",
+          "definition": "formal headgear",
+          "indicators": [],
+          "parts": [
+            "Some stop hating"
+          ],
+          "wordplay": "The answer is hidden inside the clue: the last two letters of \"soME\" plus... actually TOP HAT is formed by the consecutive letters spanning \"sOME sTOP HATing\" \u2014 the 't' at the end of \"some\", then \"top hat\" from \"sTOP HATing\". Indicator: 'Some' signals a partial/hidden portion of the words that follow.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Prize turned up in part of desk (6)",
+      "expected": "DRAWER",
+      "expected_type": "reversal",
+      "seconds": 7.312368826998863,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DRAWER",
+          "clue_type": "reversal",
+          "definition": "part of desk",
+          "indicators": [
+            {
+              "text": "turned up",
+              "meaning": "reversal of the word"
+            },
+            {
+              "text": "Prize",
+              "meaning": "REWARD"
+            }
+          ],
+          "parts": [
+            "REWARD"
+          ],
+          "wordplay": "\"Prize\" = REWARD; \"turned up\" indicates reversal (down clue), so REWARD reversed gives DRAWER, \"part of desk\".",
+          "certainty": "high"
+        },
+        "confidence": "low",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Story has student in pan (4)",
+      "expected": "PLOT",
+      "expected_type": "container",
+      "seconds": 32.878095527004916,
+      "result": {
+        "status": "failed",
+        "solution": null,
+        "confidence": "low",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 10
+      },
+      "error": null,
+      "correct": false
+    },
+    {
+      "clue": "Taxi collecting king for seafood (4)",
+      "expected": "CRAB",
+      "expected_type": "container",
+      "seconds": 43.688461775993346,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CRAB",
+          "clue_type": "container",
+          "definition": "seafood",
+          "indicators": [],
+          "parts": [
+            "CAB",
+            "R"
+          ],
+          "wordplay": "CAB ('taxi') collecting (containing) R ('king', royal regnal prefix for Regina), giving CRAB, a seafood.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 6
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Doctor in the past with new mythical beast (6)",
+      "expected": "DRAGON",
+      "expected_type": "charade",
+      "seconds": 2.199901410000166,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "DRAGON",
+          "clue_type": "charade",
+          "definition": "new mythical beast",
+          "indicators": [],
+          "parts": [
+            "DR",
+            "AGO",
+            "N"
+          ],
+          "wordplay": "DR (Doctor) + AGO (in the past) + N (new) = DRAGON, a mythical beast.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Motor with recreation ground where drivers stop (3,4)",
+      "expected": "CAR PARK",
+      "expected_type": "charade",
+      "seconds": 1.8034059560013702,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "CAR PARK",
+          "clue_type": "charade",
+          "definition": "Motor with recreation ground",
+          "indicators": [],
+          "parts": [
+            "CAR",
+            "PARK"
+          ],
+          "wordplay": "CAR (motor) + PARK (recreation ground) = CAR PARK, a place where drivers stop. The definition is the whole surface reading 'Motor with recreation ground where drivers stop' \u2014 a car park is literally where drivers stop their motors, and it is built from CAR + PARK.",
+          "certainty": "high"
+        },
+        "confidence": "low",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Small piece of furniture for horses' home (6)",
+      "expected": "STABLE",
+      "expected_type": "charade",
+      "seconds": 3.087989211999229,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "STABLE",
+          "clue_type": "charade",
+          "definition": "Small piece of furniture",
+          "indicators": [],
+          "parts": [
+            "S",
+            "TABLE"
+          ],
+          "wordplay": "Charade: S ('small') + TABLE (piece of furniture) = STABLE, which means horses' home. Double definition in effect: 'Small piece of furniture' gives S+TABLE, and 'for horses' home' is the definition.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Broken team with son finds friends (5)",
+      "expected": "MATES",
+      "expected_type": "charade",
+      "seconds": 4.970584904003772,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "MATES",
+          "clue_type": "anagram",
+          "definition": "finds friends",
+          "indicators": [
+            {
+              "text": "Broken",
+              "meaning": "anagram indicator"
+            },
+            {
+              "text": "with son",
+              "meaning": "add S (cryptic abbreviation for son)"
+            }
+          ],
+          "parts": [
+            "TEAM",
+            "S"
+          ],
+          "wordplay": "Anagram of TEAM ('broken') plus S ('son') = MATES, meaning 'friends' (definition).",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 2
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Healthy water source (4)",
+      "expected": "WELL",
+      "expected_type": "double definition",
+      "seconds": 1.6876308020000579,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "WELL",
+          "clue_type": "double definition",
+          "definition": "Healthy",
+          "indicators": [],
+          "parts": [
+            "water source"
+          ],
+          "wordplay": "Double definition: 'Healthy' = WELL (in good health), and 'water source' = WELL (a water source). Both definitions give WELL, matching the pattern W___.",
+          "certainty": "high"
+        },
+        "confidence": "low",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 1
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Step, we hear, to look fixedly (5)",
+      "expected": "STARE",
+      "expected_type": "homophone",
+      "seconds": 7.627087465996738,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "STARE",
+          "clue_type": "homophone",
+          "definition": "to look fixedly",
+          "indicators": [
+            {
+              "text": "we hear",
+              "meaning": "homophone indicator"
+            }
+          ],
+          "parts": [
+            "Step"
+          ],
+          "wordplay": "\"Step\" (as in stair) sounds like STAIR; the homophone indicator \"we hear\" turns it into STARE, meaning to look fixedly.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Unfinished party is a role (4)",
+      "expected": "PART",
+      "expected_type": "deletion",
+      "seconds": 10.707050981000066,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "PART",
+          "clue_type": "deletion",
+          "definition": "role",
+          "indicators": [],
+          "parts": [
+            "PARTY"
+          ],
+          "wordplay": "'Unfinished party' = PARTY with its final letter removed ('unfinished'), giving PART, which means 'a role' (an actor's part).",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 1,
+        "model_calls": 9
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Wicked, primarily, every villain in London (4)",
+      "expected": "EVIL",
+      "expected_type": "acrostic",
+      "seconds": 2.9272119579982245,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "EVIL",
+          "clue_type": "acrostic",
+          "definition": "Wicked",
+          "indicators": [
+            {
+              "text": "primarily",
+              "meaning": "take the first letter of each following word"
+            }
+          ],
+          "parts": [
+            "Every",
+            "Villain",
+            "In",
+            "London"
+          ],
+          "wordplay": "Definition: 'Wicked' = EVIL. Wordplay: the primary (first) letters of Every, Villain, In, London give E-V-I-L.",
+          "certainty": "high"
+        },
+        "confidence": "high",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 3
+      },
+      "error": null,
+      "correct": true
+    },
+    {
+      "clue": "Disposition of our mad carer protected vehicle (8,3)",
+      "expected": "ARMOURED CAR",
+      "expected_type": "anagram",
+      "seconds": 7.3231443489930825,
+      "result": {
+        "status": "solved",
+        "solution": {
+          "answer": "ARMOURED CAR",
+          "clue_type": "anagram",
+          "definition": "Disposition",
+          "indicators": [],
+          "parts": [
+            "our mad carer"
+          ],
+          "wordplay": "The definition is \"Disposition\" (bearing, manner). The wordplay is an anagram of \"our mad carer\", signalled by \"mad\", producing ARMOURED CAR \u2014 a protected vehicle.",
+          "certainty": "high"
+        },
+        "confidence": "medium",
+        "problems": [],
+        "attempts": 2,
+        "model_calls": 9
+      },
+      "error": null,
+      "correct": true
+    }
+  ]
+}

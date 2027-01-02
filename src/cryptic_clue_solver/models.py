@@ -151,7 +151,8 @@ class Solution(BaseModel):
     )
     indicators: list[Indicator] = Field(
         default_factory=list,
-        description="Words that signal the wordplay. May be empty.",
+        description="Words that signal the wordplay. May be empty. Never "
+        "include words whose letters are used in an anagram.",
     )
     parts: list[str] = Field(
         description="The text the wordplay works on. anagram, hidden and "
